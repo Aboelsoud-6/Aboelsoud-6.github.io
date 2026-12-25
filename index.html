@@ -1,0 +1,106 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;700&display=swap" rel="stylesheet"><style>:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#56627a;--line:#d8e0ee;--blue:#2447d8;--on:#fff;--mark:#ffd23f}
+@media(prefers-color-scheme:dark){:root{--bg:#101a30;--card:#18243f;--ink:#eef2fb;--mute:#a8b4cf;--line:#2b3a5c;--blue:#8fa8ff;--on:#101a30;--mark:#8a6b00}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Readex Pro',Tahoma,sans-serif}
+header,main,footer{max-width:1000px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+a{color:var(--blue)}
+h1{font-size:clamp(2rem,8vw,3.6rem);line-height:1.35;margin:32px 0 8px;background:linear-gradient(transparent 68%,var(--mark) 68%);display:inline}
+input,select,textarea,button{font:inherit;width:100%;padding:10px 12px;margin:4px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{background:var(--blue);color:var(--on);border:0;cursor:pointer;width:auto}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0}
+.tabs button{white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;color:var(--ink);text-align:start;width:100%}
+.course img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.course div{padding:12px}
+dialog{width:min(720px,94vw);border:0;border-radius:12px;background:var(--card);color:var(--ink)}
+iframe{width:100%;aspect-ratio:16/9;border:0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0a0f1f;--card:#141c33;--ink:#eef3ff;--mute:#a3b0cc;--line:#28365c;--blue:#22d3ee;--on:#06121f;--mark:#6d3fd1}
+body{background:radial-gradient(circle at 90% 0,#31206b 0,transparent 45%),radial-gradient(circle at 0 35%,#073e55 0,transparent 40%),var(--bg);min-height:100vh}
+header{border-bottom:2px solid;border-image:linear-gradient(90deg,#22d3ee,#a855f7) 1;color:var(--blue);font-size:1.2rem}
+main>h1{display:block;text-align:center;background:none;color:var(--ink);margin-top:24px}
+main>h1+p{text-align:center;color:var(--mute);margin-bottom:24px}
+button{border-radius:99px;font-weight:700}
+form button,.tabs button[aria-pressed=true]{background:linear-gradient(90deg,#22d3ee,#a855f7);color:#06121f;border:0}
+.course{border-radius:16px;border-top:3px solid var(--blue)}
+.course:nth-child(3n+2){border-top-color:#a855f7}
+.course:nth-child(3n){border-top-color:#ffd23f}
+.course div{min-height:90px}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;background:#070b17;padding:8px}nav.top a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:6px 12px}
+.hero,.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}.hero h1{margin:0}
+.btns a{display:inline-block;margin:6px;padding:8px 18px;border:1px solid var(--blue);border-radius:99px;text-decoration:none}
+h2{border-inline-start:5px solid var(--blue);background:var(--card);padding:10px 16px;border-radius:12px;scroll-margin-top:64px}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.quick a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 8px;text-align:center;text-decoration:none;color:var(--ink)}
+.box img{max-width:100%;border-radius:16px}:root{--bg:#06231f;--card:#0d342e;--ink:#f6f3e8;--mute:#b5cdc4;--line:#245249;--blue:#f2c14e;--on:#1c1500;--mark:#f2c14e}
+body{background:var(--bg)}nav.top{background:#041a17;border-bottom:3px solid var(--blue)}
+.hero{background:linear-gradient(160deg,#14594b,#0d342e);border:2px solid var(--blue);border-radius:120px 120px 20px 20px;padding-top:32px}
+.logo{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#06231f;font-size:2.2rem;font-weight:700;outline:3px solid var(--blue);outline-offset:5px}
+h2{border:0;background:none;text-align:center;color:var(--blue);padding:12px 0 4px;margin-top:32px;border-bottom:2px solid var(--line);border-radius:0}
+main .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.course,.course:nth-child(n){border:1px solid var(--line);border-radius:14px}
+.course img,.cover{width:100%;aspect-ratio:16/10;object-fit:cover;display:grid;place-items:center}
+.cover{background:linear-gradient(135deg,#1b7a63,#f2c14e);color:#06231f;font-size:2rem;font-weight:700}
+.tabs button[aria-pressed=true],form button{background:var(--blue);color:#1c1500}:root{--bg:#0d0f14;--card:#171a22;--ink:#f4f5f7;--mute:#9aa3b2;--line:#282d39;--blue:#7c9cff;--on:#0d0f14}
+body{background:var(--bg);line-height:1.8}
+nav.top{background:rgba(13,15,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px}
+.hero{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:56px 8px 40px}
+.logo{width:64px;height:64px;border-radius:16px;background:var(--ink);color:var(--bg);outline:0;font-size:1.5rem}
+.hero h2{font-size:1rem;color:var(--mute);font-weight:400}
+main>section>h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1.4;background:none}
+.btns a{border-radius:10px;border-color:var(--line);color:var(--ink);background:var(--card);font-weight:700}
+#join,form button,.tabs button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+h2{text-align:start;color:var(--ink);border:0;font-size:1.5rem;margin-top:56px}
+h3{color:var(--mute)}
+.quick a,.box{border-radius:12px}
+.course,.course:nth-child(n){border:1px solid var(--line);border-radius:12px;transition:border-color .2s}
+.course:hover,.course:focus-visible,.quick a:hover{border-color:var(--blue)}
+.cover{background:#222736;color:var(--blue)}
+button,input,select,textarea{border-radius:10px}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<title>الكورسات</title></head><body>
+<nav class="top"><a href="#home">الرئيسية</a><a href="#courses">الكورسات</a><a href="#books">الكتب</a><a href="#paths">المسارات</a><a href="#about">عن الأكاديمية</a></nav>
+<main><section class="hero" id="home"><div class="logo" aria-hidden="true">أس</div><h2 style="margin:8px 0;border:0">أهلاً بيكم في أكاديمية أبوالسعود</h2><h1 id="tag"></h1><p>كورسات برمجة بالعربي، تتابعها من أي مكان.</p><div class="btns"><a id="yt">القناة</a><a id="join">انضم الآن</a><span id="links"></span></div></section>
+<h2>وصول سريع</h2><div class="quick" id="quick"></div>
+<h2 id="courses">الكورسات</h2><input id="q" type="search" placeholder="دوّر على كورس" aria-label="بحث"><div id="grid">جاري التحميل...</div>
+<h2 id="books">الكتب</h2><div class="btns" id="bookList"></div>
+<h2 id="paths">مسارات التعلم</h2><div class="grid" id="pathList"></div>
+<h2 id="about">عن الأكاديمية</h2><div class="box"><img id="photo" alt=""><p id="aboutText"></p></div></main>
+<footer class="btns"><b id="name"></b></footer>
+<dialog id="dlg"><button id="x">إغلاق</button><h2 id="t"></h2><p id="d"></p><div id="player"></div><div id="list"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+$("name").textContent=document.title=CONFIG.name;$("tag").textContent=CONFIG.tagline;$("yt").href=CONFIG.youtube;
+$("join").href=CONFIG.join;$("join").hidden=!CONFIG.join;$("aboutText").textContent=CONFIG.about;$("photo").src=CONFIG.photo;$("photo").hidden=!CONFIG.photo;
+let all=[];
+function draw(){
+  const q=$("q").value.toLowerCase(), list=all.filter(c=>c.title.toLowerCase().includes(q));
+  const cats=[...new Set(list.map(c=>c.category))];
+  $("quick").innerHTML=[...new Set(all.map(c=>c.category))].map(c=>`<a href="#cat-${encodeURIComponent(c)}">${esc(c)}</a>`).join("");
+  const ordered=[];
+  $("grid").innerHTML=cats.map(cat=>{const g=list.filter(c=>c.category===cat);return `<h3 id="cat-${encodeURIComponent(cat)}">${esc(cat)} (${g.length} كورس)</h3><div class="grid">`+g.map(c=>{ordered.push(c);return `<button class="course">${c.image||c.lessons[0]?`<img loading="lazy" alt="" src="${esc(c.image||"https://i.ytimg.com/vi/"+c.lessons[0].youtube_id+"/mqdefault.jpg")}">`:`<span class="cover">${esc(c.category)}</span>`}<div><b>${esc(c.title)}</b><br>${c.lessons.length} درس</div></button>`}).join("")+"</div>"}).join("")||"مفيش كورسات هنا لسه.";
+  [...$("grid").querySelectorAll("button")].forEach((b,i)=>b.onclick=()=>open_(ordered[i]));
+}
+function extras(x){
+  const link=e=>e.url?`<a target="_blank" rel="noopener" href="${esc(e.url)}">${esc(e.title)}</a>`:esc(e.title), of=k=>x.filter(e=>e.kind===k);
+  $("bookList").innerHTML=of("book").map(link).join("")||"قريباً";
+  $("links").innerHTML=of("link").map(link).join("");
+  $("pathList").innerHTML=of("path").map(e=>`<div class="box"><b>${link(e)}</b><p>${esc(e.details)}</p></div>`).join("")||"قريباً";
+}
+const play=id=>$("player").innerHTML=id?`<iframe allowfullscreen src="https://www.youtube-nocookie.com/embed/${esc(id)}"></iframe>`:"";
+function open_(c){
+  $("t").textContent=c.title;$("d").textContent=c.description||"";play(c.lessons[0]?.youtube_id);
+  $("list").innerHTML=c.lessons.map((l,i)=>`<div class="row">${i+1}. ${esc(l.title)}<button>شغّل</button></div>`).join("");
+  [...$("list").querySelectorAll("button")].forEach((b,i)=>b.onclick=()=>play(c.lessons[i].youtube_id));
+  $("dlg").showModal();
+}
+$("x").onclick=()=>$("dlg").close();$("dlg").onclose=()=>play();$("q").oninput=draw;
+(async()=>{
+  if(!db){all=[{title:"دورة ويندوز من البداية إلى الاحتراف",category:"كمبيوتر وويندوز",lessons:[{title:"الماوس ولوحة المفاتيح",youtube_id:"C2NLsIkLXco"},{title:"إظهار الأيقونات المخفية",youtube_id:"xn5h651LIDQ"}]}];extras([{kind:"book",title:"كتاب تجريبي"},{kind:"path",title:"مسار الويب",details:"HTML ثم CSS ثم JavaScript"}]);return draw()}
+  const {data,error}=await db.from("courses").select("*,lessons(*)").eq("published",true).order("id").order("position",{referencedTable:"lessons"});
+  if(error)return $("grid").textContent="الكورسات ماحملتش، حدّث الصفحة.";
+  all=data;draw();extras((await db.from("extras").select("*").order("id")).data||[]);
+})();
+</script></body></html>
