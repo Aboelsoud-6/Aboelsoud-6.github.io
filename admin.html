@@ -60,27 +60,41 @@ button,input,select,textarea{border-radius:10px}</style><script src="https://cdn
 <form id="login"><input name="email" type="email" placeholder="الإيميل" required><input name="password" type="password" placeholder="كلمة السر" required><button>دخول</button></form>
 <div id="panel" hidden>
 <button id="out">خروج</button>
-<form id="course"><h3>كورس جديد</h3><input name="title" placeholder="اسم الكورس" required><input name="category" placeholder="القسم (مثلاً: الويب)" required><input name="image" type="url" placeholder="رابط صورة الكارت (اختياري)"><textarea name="description" placeholder="وصف قصير"></textarea><button>إضافة الكورس</button></form>
+<form id="course"><h3>كورس جديد</h3><input name="title" placeholder="اسم الكورس" required><input name="category" list="cats" placeholder="القسم (مثلاً: الويب)" required><input name="image" type="url" placeholder="رابط صورة الكارت (اختياري)"><textarea name="description" placeholder="وصف قصير"></textarea><button>إضافة الكورس</button></form>
 <form id="lesson"><h3>درس جديد</h3><select name="course_id" required></select><input name="title" placeholder="اسم الدرس" required><input name="link" placeholder="رابط فيديو يوتيوب" required><input name="position" type="number" placeholder="ترتيب الدرس" required><button>إضافة الدرس</button></form>
-<form id="extra"><h3>كتاب أو مسار أو رابط</h3><select name="kind"><option value="book">كتاب</option><option value="path">مسار تعلم</option><option value="link">زر في الرئيسية</option></select><input name="title" placeholder="العنوان" required><textarea name="details" placeholder="تفاصيل المسار"></textarea><input name="url" type="url" placeholder="الرابط (اختياري)"><button>إضافة</button></form><div id="extraList"></div><h3>كورساتك</h3><div id="list"></div></div></main>
+<form id="extra"><h3>كتاب أو مسار أو رابط</h3><select name="kind"><option value="book">كتاب</option><option value="path">مسار تعلم</option><option value="link">زر في الرئيسية</option></select><input name="title" placeholder="العنوان" required><textarea name="details" placeholder="تفاصيل المسار"></textarea><input name="url" type="url" placeholder="الرابط (اختياري)"><button>إضافة</button></form><div id="extraList"></div><form id="settings"><h3>إعدادات الموقع</h3><label>اسم الأكاديمية<input name="name"></label><label>عنوان الترحيب<input name="hero"></label><label>الجملة تحت العنوان<textarea name="tagline" rows="4"></textarea></label><label>الشعار<input name="motto"></label><label>نبذة عني<textarea name="about" rows="4"></textarea></label><label>كلمتي<textarea name="word" rows="4"></textarea></label><label>رابط يوتيوب<input name="youtube" type="url"></label><label>رابط الانضمام<input name="join" type="url"></label><label>رابط فيسبوك<input name="facebook" type="url"></label><label>رابط تويتر / X<input name="twitter" type="url"></label><label>رابط باي بال<input name="support" type="url"></label><label>رابط بديل إنشاء الحساب<input name="signup" type="url"></label><label>النصايح (كل نصيحة في سطر)<textarea name="tips" rows="4"></textarea></label><label>الأقسام (كل سطر: أيقونة ثم مسافة ثم الاسم)<textarea name="sections" rows="4"></textarea></label><label>صورتك<input name="file" type="file" accept="image/*"></label><button>حفظ الإعدادات</button></form><h3>كورساتك</h3><div id="list"></div></div></main>
 <script>
+document.body.insertAdjacentHTML("beforeend",`<datalist id="cats">${CONFIG.sections.map(s=>`<option value="${esc(s[1])}">`).join("")}</datalist>`);
 const $=id=>document.getElementById(id), say=t=>$("msg").textContent=t;
 async function run(q,ok){const {error}=await q;say(error?"ماتنفذش: "+error.message:ok);if(!error)await load();return !error}
 async function load(){
   const {data,error}=await db.from("courses").select("*,lessons(*)").order("id").order("position",{referencedTable:"lessons"});
   if(error)return say(error.message);
   $("lesson").course_id.innerHTML=data.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("");
-  $("list").innerHTML=data.map(c=>`<div class="row"><b>${esc(c.title)}</b><span><button data-toggle="${c.id}" data-on="${c.published}">${c.published?"إخفاء":"نشر"}</button> <button data-del="courses:${c.id}">حذف</button></span></div>`+c.lessons.map(l=>`<div class="row">${l.position}. ${esc(l.title)}<button data-del="lessons:${l.id}">حذف</button></div>`).join("")).join("")||"ضيف أول كورس من فوق.";
+  $("list").innerHTML=data.map(c=>`<div class="row"><b>${esc(c.title)}</b><span><button data-toggle="${c.id}" data-on="${c.published}">${c.published?"إخفاء":"نشر"}</button> <button data-edit="courses:${c.id}" data-title="${esc(c.title)}" data-cat="${esc(c.category)}">تعديل</button> <button data-del="courses:${c.id}">حذف</button></span></div>`+c.lessons.map(l=>`<div class="row">${l.position}. ${esc(l.title)}<span><button data-edit="lessons:${l.id}" data-title="${esc(l.title)}">تعديل</button> <button data-del="lessons:${l.id}">حذف</button></span></div>`).join("")).join("")||"ضيف أول كورس من فوق.";
 }
 async function loadExtras(){const {data,error}=await db.from("extras").select("*").order("id");if(error)return say(error.message);
   $("extraList").innerHTML=data.map(e=>`<div class="row">${esc(e.title)}<button data-id="${e.id}">حذف</button></div>`).join("")}
 $("extra").onsubmit=async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));v.url=v.url||null;if(await run(db.from("extras").insert(v),"اتضاف.")){f.reset();loadExtras()}};
 $("extraList").onclick=async e=>{const b=e.target,id=b.dataset.id;if(!id)return;if(b.textContent!=="تأكيد الحذف")return b.textContent="تأكيد الحذف";if(await run(db.from("extras").delete().eq("id",id),"اتحذف."))loadExtras()};
+async function loadSettings(){
+  const {data,error}=await db.from("settings").select("data").maybeSingle();if(error)return say(error.message);
+  saved=data?.data||{};const v={hero:"أهلاً، أنا محمد أبوالسعود",facebook:CONFIG.social[1]?.[1],twitter:CONFIG.social[2]?.[1],...CONFIG,...saved}, f=$("settings");
+  for(const el of f.elements){if(!el.name||el.type==="file")continue;const x=v[el.name]??"";
+    el.value=el.name==="tips"?[].concat(x).join("\n"):el.name==="sections"?[].concat(x).map(s=>s.join(" ")).join("\n"):x}
+}
+let saved={};
+$("settings").onsubmit=async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),file=f.file.files[0];delete v.file;
+  const lines=t=>t.split("\n").map(s=>s.trim()).filter(Boolean);
+  v.tips=lines(v.tips);v.sections=lines(v.sections).map(l=>{const [i,...n]=l.split(" ");return n.length?[i,n.join(" ").trim()]:["📚",i]});
+  v.photo=saved.photo??CONFIG.photo;
+  if(file){say("جاري رفع الصورة...");const path="photo-"+Date.now();const {error}=await db.storage.from("site").upload(path,file);if(error)return say("الصورة ماترفعتش: "+error.message);v.photo=db.storage.from("site").getPublicUrl(path).data.publicUrl}
+  const {error}=await db.from("settings").upsert({id:1,data:v});if(error)return say("ماتحفظش: "+error.message);saved=v;f.file.value="";say("اتحفظ. حدّث الموقع علشان تشوفه.")};
 async function show(){
   const {data:{session}}=await db.auth.getSession();
   let admin=false;
   if(session){admin=(await db.rpc("is_admin")).data===true;if(!admin){await db.auth.signOut();say("الحساب ده مش أدمن.")}}
-  $("login").hidden=admin;$("panel").hidden=!admin;if(admin){load();loadExtras()}
+  $("login").hidden=admin;$("panel").hidden=!admin;if(admin){loadSettings();load();loadExtras()}
 }
 $("login").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));if(error)return say("الإيميل أو كلمة السر غلط.");say("");show()};
 $("out").onclick=async()=>{await db.auth.signOut();show()};
@@ -89,7 +103,10 @@ $("lesson").onsubmit=async e=>{e.preventDefault();const f=e.target,v=Object.from
   const id=v.link.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1];
   if(!id)return say("رابط اليوتيوب مش صحيح.");delete v.link;
   if(await run(db.from("lessons").insert({...v,youtube_id:id}),"الدرس اتضاف.")){f.title.value=f.link.value="";f.position.value=+v.position+1}};
-$("list").onclick=e=>{const {del,toggle,on}=e.target.dataset;
+$("list").onclick=e=>{const {del,toggle,on,edit,title,cat}=e.target.dataset;
+  if(edit){const [t,id]=edit.split(":"),name=prompt("الاسم الجديد",title);if(!name)return;const v={title:name};
+    if(cat!==undefined){const c=prompt("القسم",cat);if(!c)return;v.category=c}
+    return run(db.from(t).update(v).eq("id",id),"اتعدل.")}
   if(toggle)run(db.from("courses").update({published:on!=="true"}).eq("id",toggle),"تم.");
   if(del){if(e.target.textContent!=="تأكيد الحذف")return e.target.textContent="تأكيد الحذف";const [t,id]=del.split(":");run(db.from(t).delete().eq("id",id),"اتحذف.")}};
 db?show():say("حط بيانات Supabase في config.js الأول.");
